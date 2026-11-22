@@ -68,7 +68,7 @@ export function DiwaliBanner({ remainingMs }: DiwaliBannerProps) {
               Wishing you light, joy, and delicious moments.
             </span>
             {timeNote && (
-              <span className="ml-2 inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+              <span className="ml-2 inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
                 {timeNote}
               </span>
             )}

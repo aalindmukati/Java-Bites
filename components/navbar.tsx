@@ -41,16 +41,25 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Right: Vendors Link */}
-        <div className="flex items-center gap-5">
+        {/* Right: Navigation Links */}
+        <div className="flex items-center gap-4 sm:gap-6">
           <Link
             href="/vendors"
             className={`text-sm font-medium transition-colors hover:text-foreground ${
-              pathname.startsWith('/vendors') ? 'text-foreground' : 'text-muted-foreground'
+              pathname.startsWith('/vendors') ? 'text-primary font-semibold' : 'text-muted-foreground'
             }`}
           >
-            Vendors
+            Food Stalls
           </Link>
+          <Link
+            href="/mess"
+            className={`text-sm font-medium transition-colors hover:text-foreground ${
+              pathname.startsWith('/mess') ? 'text-primary font-semibold' : 'text-muted-foreground'
+            }`}
+          >
+            Today&apos;s Mess
+          </Link>
+          <div className="h-4 w-px bg-border" />
           <ThemeToggle />
         </div>
       </div>

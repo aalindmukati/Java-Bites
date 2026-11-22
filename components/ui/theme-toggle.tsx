@@ -1,57 +1,58 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import * as React from 'react';
+import { Moon, Sun } from 'lucide-react';
+import { useTheme } from 'next-themes';
+import { Button } from '@/components/ui/button';
+
+function subscribe(callback: () => void) {
+  return () => {
+    // no-op cleanup
+    void callback;
+  };
+}
+
+function getSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="rounded-full w-10 h-10 bg-background/50 backdrop-blur-md border border-border/50">
-        <span className="sr-only">Toggle theme</span>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="rounded-full w-9 h-9 border border-border/60 text-muted-foreground"
+        aria-label="Toggle dark/light mode"
+      >
+        <Moon className="h-4 w-4" />
       </Button>
     );
   }
+
+  const isDark = theme === 'dark';
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-      className="rounded-full w-10 h-10 bg-background/50 backdrop-blur-md border border-border/50 hover:bg-background/80 transition-colors relative overflow-hidden group"
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      className="rounded-full w-9 h-9 border border-border bg-card hover:bg-secondary transition-colors text-foreground focus-visible:ring-2 focus-visible:ring-primary"
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      <motion.div
-        initial={false}
-        animate={{
-          y: theme === "dark" ? -30 : 0,
-          opacity: theme === "dark" ? 0 : 1,
-        }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="absolute inset-0 flex items-center justify-center"
-      >
-        <Sun className="h-[1.2rem] w-[1.2rem] text-primary" />
-      </motion.div>
-      <motion.div
-        initial={false}
-        animate={{
-          y: theme === "dark" ? 0 : 30,
-          opacity: theme === "dark" ? 1 : 0,
-        }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="absolute inset-0 flex items-center justify-center"
-      >
-        <Moon className="h-[1.2rem] w-[1.2rem] text-foreground" />
-      </motion.div>
-      <span className="sr-only">Toggle theme</span>
+      {isDark ? (
+        <Sun className="h-4 w-4 text-amber-400 transition-transform duration-200 hover:rotate-45" />
+      ) : (
+        <Moon className="h-4 w-4 text-primary transition-transform duration-200 hover:-rotate-12" />
+      )}
     </Button>
   );
 }

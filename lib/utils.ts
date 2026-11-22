@@ -20,11 +20,11 @@ export const isOpen = (vendorName?: string, databaseIsOpen?: boolean): boolean =
   return getOpenStatus();
 };
 
-export const isVeg = (value: any): boolean => {
+export const isVeg = (value: unknown): boolean => {
   if (value === null || value === undefined) return true; // Default to veg
   if (typeof value === 'boolean') return value;
   if (typeof value === 'string') return value.toLowerCase() === 'true';
-  return !!value;
+  return Boolean(value);
 };
 
 export const isUuid = (str: string): boolean => {

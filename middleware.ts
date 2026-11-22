@@ -20,7 +20,8 @@ export async function middleware(request: NextRequest) {
         if (res.ok) {
           const data = await res.json();
           if (data && data.length > 0) {
-            const slug = (data[0] as any).slug || data[0].name.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s_-]+/g, '-');
+            const item = data[0] as { slug?: string; name: string };
+            const slug = item.slug || item.name.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s_-]+/g, '-');
             if (slug) {
               return NextResponse.redirect(new URL(`/vendors/${slug}`, request.url), 308);
             }

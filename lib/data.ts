@@ -22,7 +22,7 @@ export async function getVendors() {
     }
     return (fallback.data ?? []).map(v => ({
       ...v,
-      slug: (v as any).slug || slugify(v.name)
+      slug: (v as Record<string, unknown>).slug as string || slugify(v.name)
     }))
   }
 
@@ -59,7 +59,7 @@ export async function getVendorById(id: string) {
     }
     return fallback.data ? {
       ...fallback.data,
-      slug: (fallback.data as any).slug || slugify(fallback.data.name)
+      slug: (fallback.data as Record<string, unknown>).slug as string || slugify(fallback.data.name)
     } : null
   }
 
@@ -96,7 +96,7 @@ export async function getVendorBySlug(slug: string) {
       location_in_court: found.location_in_court,
       is_open: found.is_open,
       image_url: found.image_url,
-      phone_number: (found as any).phone_number
+      phone_number: (found as Record<string, unknown>).phone_number as string | undefined
     } : null
   }
 
@@ -114,7 +114,7 @@ export async function getVendorBySlug(slug: string) {
         location_in_court: found.location_in_court,
         is_open: found.is_open,
         image_url: found.image_url,
-        phone_number: (found as any).phone_number
+        phone_number: (found as Record<string, unknown>).phone_number as string | undefined
       }
     }
     console.error('Supabase error fetching vendor by slug:', error)
