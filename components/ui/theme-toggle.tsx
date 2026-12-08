@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 
 function subscribe(callback: () => void) {
   return () => {
-    // no-op cleanup
     void callback;
   };
 }
@@ -29,8 +28,8 @@ export function ThemeToggle() {
       <Button
         variant="ghost"
         size="icon"
-        className="rounded-full w-9 h-9 border border-border/60 text-muted-foreground"
-        aria-label="Toggle dark/light mode"
+        className="h-9 w-9 rounded-lg border border-border bg-card text-muted-foreground"
+        aria-label="Toggle color theme"
       >
         <Moon className="h-4 w-4" />
       </Button>
@@ -44,14 +43,14 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="rounded-full w-9 h-9 border border-border bg-card hover:bg-secondary transition-colors text-foreground focus-visible:ring-2 focus-visible:ring-primary"
+      className="h-9 w-9 rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 text-amber-400 transition-transform duration-200 hover:rotate-45" />
+        <Sun className="h-4 w-4 text-primary" />
       ) : (
-        <Moon className="h-4 w-4 text-primary transition-transform duration-200 hover:-rotate-12" />
+        <Moon className="h-4 w-4 text-foreground" />
       )}
     </Button>
   );

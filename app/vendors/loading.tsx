@@ -1,80 +1,48 @@
 export default function VendorsLoading() {
   return (
-    <main className="min-h-screen pb-20 bg-background text-foreground relative overflow-hidden">
+    <main className="min-h-screen bg-background pb-24 text-foreground">
       {/* Header Skeleton */}
-      <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-6 sm:pt-14">
-        <div className="mb-3 h-9 w-48 animate-pulse rounded-lg bg-muted/60" />
-        <div className="mb-8 h-5 w-72 animate-pulse rounded-lg bg-muted/40" />
+      <div className="mx-auto max-w-6xl px-5 pb-6 pt-10 sm:px-6 sm:pt-12">
+        <div className="h-9 w-56 animate-pulse rounded-md bg-muted" />
+        <div className="mt-3 h-5 w-80 max-w-full animate-pulse rounded-md bg-muted/70" />
       </div>
 
-      {/* Search & Filter Section Skeleton */}
-      <section className="px-6 pt-4 pb-6 border-b border-border/40">
-        <div className="mx-auto max-w-6xl space-y-6">
-          {/* Search bar */}
-          <div className="h-14 max-w-2xl bg-secondary/50 border border-border/40 rounded-full animate-pulse" />
-
-          <div className="flex flex-wrap items-center gap-4">
-            {/* Cuisine pills skeleton */}
-            <div className="flex flex-wrap gap-2">
-              <div className="h-8 w-24 bg-muted/70 rounded-full animate-pulse" />
-              <div className="h-8 w-20 bg-muted/40 rounded-full animate-pulse" />
-              <div className="h-8 w-28 bg-muted/40 rounded-full animate-pulse" />
-              <div className="h-8 w-24 bg-muted/40 rounded-full animate-pulse" />
-              <div className="h-8 w-20 bg-muted/40 rounded-full animate-pulse" />
-            </div>
-
-            <div className="h-6 w-px bg-border/40 hidden md:block" />
-
-            {/* Filter controls skeleton */}
-            <div className="flex flex-wrap items-center gap-6">
-              {/* Budget */}
-              <div className="flex flex-col gap-2">
-                <div className="h-3 w-12 bg-muted/40 rounded animate-pulse" />
-                <div className="flex gap-2">
-                  <div className="h-7 w-12 bg-muted/50 rounded-full animate-pulse" />
-                  <div className="h-7 w-20 bg-muted/40 rounded-full animate-pulse" />
-                  <div className="h-7 w-20 bg-muted/40 rounded-full animate-pulse" />
-                </div>
-              </div>
-
-              {/* Diet */}
-              <div className="flex flex-col gap-2">
-                <div className="h-3 w-10 bg-muted/40 rounded animate-pulse" />
-                <div className="flex gap-2">
-                  <div className="h-7 w-12 bg-muted/50 rounded-full animate-pulse" />
-                  <div className="h-7 w-14 bg-muted/40 rounded-full animate-pulse" />
-                  <div className="h-7 w-20 bg-muted/40 rounded-full animate-pulse" />
-                </div>
-              </div>
-
-              {/* Today's Mess button skeleton */}
-              <div className="flex flex-col gap-2">
-                <div className="h-3 w-14 bg-muted/40 rounded animate-pulse" />
-                <div className="h-7 w-28 bg-amber-500/10 border border-amber-500/20 rounded-full animate-pulse" />
-              </div>
-            </div>
+      {/* Filter Bar Skeleton */}
+      <section className="border-y border-border bg-card px-5 py-6 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="h-11 max-w-2xl flex-1 animate-pulse rounded-lg bg-muted" />
+            <div className="h-11 w-36 animate-pulse rounded-lg bg-muted/70" />
+          </div>
+          <div className="flex gap-2 overflow-hidden">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-9 w-24 shrink-0 animate-pulse rounded-lg bg-muted/70" />
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-4 border-t border-border pt-4">
+            <div className="h-8 w-64 animate-pulse rounded-md bg-muted/70" />
+            <div className="h-8 w-44 animate-pulse rounded-md bg-muted/70" />
           </div>
         </div>
       </section>
 
-      {/* All Vendors Grid Skeleton */}
-      <section className="px-6 py-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="h-7 w-32 bg-muted/60 rounded-lg animate-pulse mb-8" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Grid Skeleton */}
+      <section className="px-5 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-6 h-5 w-32 animate-pulse rounded bg-muted/70" />
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[...Array(6)].map((_, i) => (
-              <div 
-                key={`grid-${i}`} 
-                className="flex h-[288px] flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/60 animate-pulse"
+              <div
+                key={`grid-${i}`}
+                className="flex flex-col overflow-hidden rounded-xl border border-border bg-card"
               >
-                <div className="h-48 bg-muted/50 w-full" />
-                <div className="p-5 space-y-3 flex-1">
-                  <div className="flex justify-between items-center">
-                    <div className="h-5 w-1/2 bg-muted/60 rounded" />
-                    <div className="h-4 w-12 bg-muted/40 rounded" />
+                <div className="aspect-[4/3] w-full animate-pulse bg-muted" />
+                <div className="space-y-3 p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="h-5 w-1/2 animate-pulse rounded bg-muted" />
+                    <div className="h-4 w-12 animate-pulse rounded bg-muted/70" />
                   </div>
-                  <div className="h-4 w-20 bg-muted/40 rounded-full" />
-                  <div className="h-3 w-2/3 bg-muted/30 rounded" />
+                  <div className="h-4 w-2/3 animate-pulse rounded bg-muted/60" />
                 </div>
               </div>
             ))}

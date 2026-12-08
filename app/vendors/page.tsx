@@ -15,14 +15,15 @@ export default async function VendorsPage() {
   const vendorsWithRatings = await Promise.all(
     vendors.map(async (vendor) => {
       const { data: reviews } = await supabase
-        .from("reviews")
-        .select("rating")
-        .eq("vendor_id", vendor.id);
+        .from('reviews')
+        .select('rating')
+        .eq('vendor_id', vendor.id);
 
       const reviewList = (reviews as ReviewRow[] | null) || [];
       const avg =
         reviewList.length > 0
-          ? reviewList.reduce((sum: number, r: ReviewRow) => sum + r.rating, 0) / reviewList.length
+          ? reviewList.reduce((sum: number, r: ReviewRow) => sum + r.rating, 0) /
+            reviewList.length
           : 0;
 
       return {
@@ -38,16 +39,13 @@ export default async function VendorsPage() {
   ) as string[];
 
   return (
-    <main className="min-h-screen bg-background pb-20">
-      <div className="mx-auto max-w-6xl px-5 pb-4 pt-10 sm:px-6 sm:pt-14">
-        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-0.5 text-xs font-semibold text-primary">
-          Directory
-        </div>
-        <h1 className="mb-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          Food Court Stalls & Menus
+    <main className="min-h-screen bg-background pb-24">
+      <div className="mx-auto max-w-6xl px-5 pb-6 pt-10 sm:px-6 sm:pt-12">
+        <h1 className="text-3xl font-semibold tracking-[-0.025em] text-foreground sm:text-4xl">
+          Campus Food Stalls
         </h1>
-        <p className="text-muted-foreground text-sm sm:text-base max-w-xl">
-          Browse all active counters, food items, verified pricing, and student reviews across the SRM Java food court.
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Browse every counter at the SRM Java food court, compare menu prices, and filter by cuisine or budget.
         </p>
       </div>
 

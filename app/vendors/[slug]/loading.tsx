@@ -1,78 +1,55 @@
 export default function VendorDetailLoading() {
   return (
-    <main className="min-h-screen pb-20 bg-background text-foreground relative overflow-hidden">
-      {/* Background overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background opacity-80 pointer-events-none" />
+    <main className="min-h-screen bg-background pb-24 text-foreground">
+      {/* Header Skeleton */}
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 sm:py-10">
+          <div className="mb-6 h-5 w-24 animate-pulse rounded bg-muted" />
+          <div className="grid items-center gap-8 md:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <div className="flex gap-3">
+                <div className="h-6 w-20 animate-pulse rounded-md bg-muted" />
+                <div className="h-6 w-16 animate-pulse rounded-md bg-muted/70" />
+              </div>
+              <div className="mt-3 h-10 w-72 max-w-full animate-pulse rounded-md bg-muted" />
+              <div className="mt-3 h-5 w-96 max-w-full animate-pulse rounded-md bg-muted/70" />
+              <div className="mt-6 flex gap-6 border-t border-border pt-5">
+                <div className="h-4 w-28 animate-pulse rounded bg-muted/70" />
+                <div className="h-4 w-28 animate-pulse rounded bg-muted/70" />
+              </div>
+            </div>
+            <div className="aspect-[4/3] w-full animate-pulse rounded-xl bg-muted" />
+          </div>
+        </div>
+      </section>
 
-      {/* Hero Banner Skeleton */}
-      <div className="relative h-64 md:h-80 w-full z-0 bg-muted/40 animate-pulse">
-        <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6 -mt-20 relative z-10">
-        {/* Back Button Skeleton */}
-        <div className="w-10 h-10 rounded-full bg-secondary/80 border border-border/50 animate-pulse mb-6" />
-
-        {/* Vendor Info Skeleton */}
-        <div className="mb-10">
-          <div className="h-10 w-72 bg-muted rounded-xl animate-pulse mb-3" />
-          <div className="flex flex-wrap gap-4 items-center">
-            <div className="h-5 w-28 bg-muted/60 rounded-md animate-pulse" />
-            <div className="h-5 w-20 bg-muted/60 rounded-md animate-pulse" />
-            <div className="h-5 w-32 bg-muted/60 rounded-md animate-pulse" />
+      {/* Menu Controls & Rows Skeleton */}
+      <div className="mx-auto max-w-5xl px-5 sm:px-6">
+        <div className="mt-8 space-y-4 rounded-xl border border-border bg-card p-4">
+          <div className="h-11 w-full animate-pulse rounded-lg bg-muted" />
+          <div className="flex gap-4 border-t border-border pt-3">
+            <div className="h-8 w-44 animate-pulse rounded-md bg-muted/70" />
+            <div className="h-8 w-52 animate-pulse rounded-md bg-muted/70" />
           </div>
         </div>
 
-        {/* Menu Search Bar Skeleton */}
-        <div className="h-12 w-full bg-secondary/50 border border-border/40 rounded-xl animate-pulse mb-6" />
-
-        {/* Filters Skeleton */}
-        <div className="flex flex-wrap gap-6 mb-6 items-center border-t border-b border-border/40 py-4">
-          <div className="flex gap-2">
-            <div className="h-7 w-16 bg-muted/50 rounded-full animate-pulse" />
-            <div className="h-7 w-24 bg-muted/50 rounded-full animate-pulse" />
-            <div className="h-7 w-24 bg-muted/50 rounded-full animate-pulse" />
-          </div>
-          <div className="flex gap-2">
-            <div className="h-7 w-14 bg-muted/50 rounded-full animate-pulse" />
-            <div className="h-7 w-16 bg-muted/50 rounded-full animate-pulse" />
-            <div className="h-7 w-20 bg-muted/50 rounded-full animate-pulse" />
-          </div>
-        </div>
-
-        {/* Category Tabs Skeleton */}
-        <div className="sticky top-16 bg-background/80 backdrop-blur px-4 py-3 flex gap-2 overflow-x-auto z-20 border-b border-border/40">
-          <div className="h-9 w-24 bg-muted rounded-full animate-pulse shrink-0" />
-          <div className="h-9 w-28 bg-muted/60 rounded-full animate-pulse shrink-0" />
-          <div className="h-9 w-24 bg-muted/60 rounded-full animate-pulse shrink-0" />
-          <div className="h-9 w-20 bg-muted/60 rounded-full animate-pulse shrink-0" />
-        </div>
-
-        {/* Menu Items Skeleton */}
-        <div className="space-y-10 mt-6 relative z-10">
+        <div className="mt-8 space-y-8">
           {[1, 2].map((catIndex) => (
             <div key={catIndex} className="space-y-3">
-              <div className="h-6 w-32 bg-muted rounded-md animate-pulse mb-4" />
-              {[1, 2, 3].map((itemIndex) => (
-                <div 
-                  key={itemIndex} 
-                  className="flex justify-between items-center p-3.5 border-b border-border/40"
-                >
-                  <div className="flex items-center gap-3 w-1/2">
-                    <div className="w-4 h-4 bg-muted/60 rounded shrink-0 animate-pulse" />
-                    <div className="h-5 w-3/4 bg-muted rounded animate-pulse" />
+              <div className="h-6 w-36 animate-pulse rounded bg-muted" />
+              <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+                {[1, 2, 3, 4].map((itemIndex) => (
+                  <div key={itemIndex} className="flex h-[52px] items-center justify-between px-4">
+                    <div className="flex w-1/2 items-center gap-3">
+                      <div className="h-4 w-4 shrink-0 animate-pulse rounded bg-muted" />
+                      <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
+                    </div>
+                    <div className="h-4 w-12 animate-pulse rounded bg-muted" />
                   </div>
-                  <div className="h-5 w-12 bg-muted/60 rounded animate-pulse" />
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           ))}
-        </div>
-
-        {/* Reviews Skeleton */}
-        <div className="mt-12 relative z-10 space-y-4">
-          <div className="h-6 w-24 bg-muted rounded-md animate-pulse mb-4" />
-          <div className="h-44 w-full bg-secondary/30 border border-border/40 rounded-xl animate-pulse" />
         </div>
       </div>
     </main>

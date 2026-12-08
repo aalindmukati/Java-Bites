@@ -1,50 +1,53 @@
 ---
-name: Java Bites Design System
-description: Campus food discovery system for SRMIST Java Food Court
+name: Java Bites 2.0 Design System
+description: Editorial Minimalism × Premium Food Discovery for SRMIST Java Food Court
 colors:
-  primary: "#e9a23b"
-  primary-light: "#c97808"
-  primary-hover: "#f59e0b"
-  neutral-bg: "#161513"
-  neutral-surface: "#1c1a18"
-  neutral-elevated: "#262421"
-  text-primary: "#efe9de"
-  text-muted: "#aaa398"
-  border-default: "#3b3731"
-  border-subtle: "#2a2723"
-  veg: "#10b981"
-  non-veg: "#ef4444"
-  star: "#f59e0b"
-  gold-sparkle: "#fef08a"
+  primary: "#D97736"
+  primary-hover: "#C26528"
+  neutral-bg: "#F7F5F0"
+  neutral-surface: "#FFFFFF"
+  neutral-elevated: "#EFECE6"
+  text-primary: "#20201E"
+  text-muted: "#85847D"
+  border-default: "#E8E4DC"
+  border-subtle: "#EFECE6"
+  veg: "#15803D"
+  non-veg: "#B91C1C"
+  star: "#D97736"
+  dark-bg: "#161513"
+  dark-surface: "#1E1C1A"
+  dark-text: "#EFE9DE"
+  dark-muted: "#9E9B93"
+  dark-border: "#2E2B27"
 typography:
   display:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "3.25rem"
+    fontSize: "3rem"
     fontWeight: 600
-    lineHeight: 1.1
+    lineHeight: 1.08
     letterSpacing: "-0.03em"
   heading-1:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
   heading-2:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "-0.015em"
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
   heading-3:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: 1.35
   body:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.6
   body-sm:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "0.8125rem"
@@ -57,10 +60,10 @@ typography:
     lineHeight: 1
     fontVariantNumeric: "tabular-nums"
 rounded:
-  sm: "6px"
-  md: "10px"
-  lg: "14px"
-  xl: "18px"
+  sm: "4px"
+  md: "8px"
+  lg: "12px"
+  xl: "16px"
   full: "9999px"
 spacing:
   xs: "4px"
@@ -70,86 +73,76 @@ spacing:
   lg: "24px"
   xl: "32px"
   "2xl": "48px"
+  "3xl": "64px"
 components:
   button-primary:
+    backgroundColor: "{colors.text-primary}"
+    textColor: "{colors.neutral-surface}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+  button-accent:
     backgroundColor: "{colors.primary}"
-    textColor: "#20180d"
+    textColor: "{colors.neutral-surface}"
     rounded: "{rounded.md}"
     padding: "10px 18px"
   button-outline:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.neutral-surface}"
     textColor: "{colors.text-primary}"
     rounded: "{rounded.md}"
     padding: "10px 18px"
   badge:
-    rounded: "{rounded.full}"
-    padding: "4px 10px"
+    rounded: "{rounded.sm}"
+    padding: "4px 8px"
 ---
 
 ## Overview
 
-Java Bites is a campus-first food discovery experience crafted specifically for SRMIST students. The design language fuses a warm, late-night food-court warmth with high-density utility: scanning prices, locating counters, checking dietary requirements, and exploring daily mess menus without sensory overload or unnecessary decorative friction.
+Java Bites 2.0 pairs **Editorial Minimalism** with **Campus Food Discovery**. Designed for SRMIST students, it prioritizes fast scanning, generous whitespace, warm paper-and-ink contrast, and authentic food photography—using `#D97736` burnt-ochre orange sparingly for key actions and indicators.
 
 ## Colors
 
-- **Primary Accent (`#e9a23b` in Dark / `#c97808` in Light):** Warm spiced amber. Used selectively for call-to-actions, active filter states, rating stars, and key interactive highlights.
-- **Backgrounds:**
-  - Dark: Deep charcoal-espresso `#161513` for maximum comfort under nighttime dorm lighting.
-  - Light: Warm parchment `#f7f4ee` retaining character without sterile clinical white.
-- **Surfaces:**
-  - Card Surface: `#1c1a18` (Dark) / `#fdfbf7` (Light)
-  - Interactive / Hover Surface: `#262421` (Dark) / `#efe9df` (Light)
-- **Text:**
-  - Primary: `#efe9de` (Dark) / `#1f1b16` (Light) - High contrast, legible in direct sunlight.
-  - Muted: `#aaa398` (Dark) / `#6f675d` (Light) - 4.5:1+ contrast on cards.
-- **Dietary Semantics:**
-  - Veg: Emerald Green (`#10b981`) square border with center disc.
-  - Non-Veg: Crimson Red (`#ef4444`) square border with center triangle or disc.
+- **Primary Background:** `#F7F5F0` (Warm Stone Paper) / `#161513` (Dark Mode)
+- **Surface:** `#FFFFFF` (Crisp White) / `#1E1C1A` (Dark Mode)
+- **Primary Text:** `#20201E` (Warm Charcoal Ink) / `#EFE9DE` (Dark Mode)
+- **Secondary Text:** `#85847D` (Muted Slate Stone) / `#9E9B93` (Dark Mode)
+- **Accent:** `#D97736` (Spiced Terracotta/Ochre) — used sparingly for primary focus, active indicators, and key calls to action.
+- **Borders:** `#E8E4DC` (Warm Hairline) / `#2E2B27` (Dark Mode)
 
 ## Typography
 
-- **Font Family:** `Inter` variable sans-serif with optimized metrics.
-- **Display Headings:** Tight tracking (`-0.025em`), bold or semibold, authentic and clear. Avoid gradient text or faux-luxury serif styling.
-- **Price Representation:** Always use `tabular-nums font-semibold` with `₹` currency symbol so columns align cleanly.
-- **Measure:** Body text constrained between 50ch and 68ch for effortless reading.
+- **Font Family:** `Inter` with crisp optical tracking (`-0.025em` to `-0.03em` on display headings).
+- **Hierarchy:** Clear contrast between editorial display headlines, `1.5rem` section headings, `0.9375rem` body copy, and `0.8125rem` metadata.
+- **Numerals:** All prices and ratings use `tabular-nums` so columns align cleanly.
 
 ## Layout
 
-- **Max Container:** `max-w-6xl` (1152px) for global pages, `max-w-5xl` for vendor and mess detail flows.
-- **Grid Systems:**
-  - Vendor directory: 1 col (mobile) → 2 cols (tablet `sm:640px`) → 3 cols (desktop `lg:1024px`).
-  - Menu lists: Clean categorized rows with distinct item, dietary icon, and tabular price.
-- **Mobile First Touch Targets:** Minimum 44px hit-target for all primary interactive controls.
+- **Max Container:** `max-w-6xl` (1152px) across discovery pages; `max-w-5xl` (1024px) for vendor detail and mess schedule pages.
+- **Whitespace:** Generous vertical rhythm (`py-12` to `py-16`) and clean hairline dividers (`border-border`) instead of stacked boxes.
 
 ## Elevation & Depth
 
-- **Subtle Layering:** We avoid artificial neobrutalist block shadows and blurry colored glow halos.
-- **Borders:** Thin, crisp 1px borders (`border-border`) paired with 2%–4% background contrast steps to define spatial containers.
-- **Card Hover:** Subtle border highlight to primary with 50% opacity (`hover:border-primary/50`) with slight scale (`scale-[1.01]`), never disorienting jumps.
+- Flat, editorial layering using `#F7F5F0` canvas, `#FFFFFF` cards, and `1px` `#E8E4DC` borders.
+- Avoid heavy drop shadows, colored glows, and decorative glassmorphism.
 
 ## Shapes
 
-- Rounded corners use a cohesive scale: `rounded-xl` (14px) for cards and modals, `rounded-lg` (10px) for inputs and buttons, `rounded-full` for pill badges.
-- Avoid hyper-rounded cartoonish pills for complex containers.
+- Restrained border radii: `8px` (`rounded-lg`) for inputs, buttons, and chips; `12px` (`rounded-xl`) for vendor cards and menu containers.
 
 ## Components
 
-- **Navbar:** Sticky top with subtle backdrop blur, brand logo, quick links (`Vendors`, `Today's Mess`), theme toggle, and Diwali indicator.
-- **Global Search:** Prominent instant search with keyboard navigation, grouped results (Vendors vs Dishes), and quick clear affordance.
-- **Filter Bar:** Clean horizontal pill scroll with active indicators, clear feedback, and "Reset all" action.
-- **Vendor Cards:** Complete glanceability—cover image with natural ratio, vendor name, cuisine tag, food court stall location, open/closed indicator, and rating.
-- **Menu Item Rows:** Left: dietary indicator + dish name; Right: clear tabular price.
+- **Navbar:** Minimal sticky header (`h-16`) with brand mark, `Stalls` and `Today's Mess` links, and theme toggle.
+- **Search:** Clean, high-contrast `#FFFFFF` input with instant fuzzy results grouped by Stalls and Dishes.
+- **Vendor Cards:** Photography-led `aspect-[4/3]` cards with prominent name, subtle open/closed status, and stall location.
+- **Menu Rows:** Hairline-divided rows with Veg/Non-Veg indicator, dish name, and right-aligned tabular price.
 
 ## Do's and Don'ts
 
 ### Do's
-- Emphasize real food court location (e.g. "Stall 4, Near Stairs") so students know where to walk.
-- Keep menus quick to scan with immediate Veg / Non-Veg clarity.
-- Make search instantly accessible from the first screen.
-- Respect `prefers-reduced-motion` across all transitions.
+- Lead with food photography, clear stall names, and scannable prices.
+- Use generous whitespace and hairline borders to organize dense menus.
+- Keep touch targets comfortable (minimum 40–44px for interactive controls).
 
 ### Don'ts
-- Don't use abstract geometric line art or AI-generated decorative blobs that have nothing to do with food.
-- Don't push food content below the fold with oversized banners or empty filler cards.
-- Don't use raw number input fields for star reviews.
-- Don't hide essential vendor info behind hover states that break on mobile touchscreens.
+- Don't use kickers/eyebrows above headings.
+- Don't add decorative blobs, gradient text, or glassmorphism overlays.
+- Don't hide essential stall info behind hover-only interactions.

@@ -13,7 +13,7 @@ export function SpotlightCard({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-150 hover:border-primary/50",
+        "overflow-hidden rounded-xl border border-border bg-card transition-colors duration-150 hover:border-foreground/25",
         className
       )}
       {...props}

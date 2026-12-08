@@ -10,11 +10,11 @@ import { Label } from '@/components/ui/label';
 import { CheckCircle2, Star, AlertCircle, Loader2 } from 'lucide-react';
 
 const RATING_DESCRIPTIONS: Record<number, string> = {
-  1: '1 star - Needs Improvement',
-  2: '2 stars - Fair',
-  3: '3 stars - Good',
-  4: '4 stars - Very Good',
-  5: '5 stars - Excellent! Loved it',
+  1: '1 star — Needs work',
+  2: '2 stars — Fair',
+  3: '3 stars — Good',
+  4: '4 stars — Very good',
+  5: '5 stars — Great',
 };
 
 export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorSlug?: string }) {
@@ -34,7 +34,6 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
     const reviewerName = ((formData.get('reviewer_name') as string) || '').trim();
     const text = ((formData.get('review_text') as string) || '').trim();
 
-    // Client-side validation
     if (!reviewerName) {
       setError('Please enter your name.');
       return;
@@ -55,7 +54,6 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
       return;
     }
 
-    // Rate limiting check (60s)
     const lastSubmission = localStorage.getItem(`last_submission_${vendorId}`);
     if (lastSubmission) {
       const timeSinceLast = Date.now() - parseInt(lastSubmission, 10);
@@ -73,7 +71,7 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
       formRef.current?.reset();
       setReviewText('');
       setRating(5);
-      setToastMessage('Thank you! Your food court review has been submitted.');
+      setToastMessage('Review submitted. Thanks for sharing.');
       setTimeout(() => setToastMessage(null), 4000);
       router.refresh();
     } catch (err: unknown) {
@@ -85,54 +83,46 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
   };
 
   return (
-    <div className="relative rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs">
-      
-      {/* Toast Notification */}
+    <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
       {toastMessage && (
-        <div className="mb-5 p-3.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 rounded-xl flex items-center gap-2.5 text-sm font-medium animate-in fade-in slide-in-from-top-2 duration-200">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+        <div className="mb-5 flex items-center gap-2.5 rounded-lg border border-emerald-600/30 bg-emerald-500/10 p-3.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      <form 
-        ref={formRef}
-        action={handleSubmit}
-        className="space-y-5"
-      >
+      <form ref={formRef} action={handleSubmit} className="space-y-5">
         <input type="hidden" name="vendor_id" value={vendorId} />
         <input type="hidden" name="vendor_slug" value={vendorSlug || ''} />
         <input type="hidden" name="rating" value={rating} />
-        
+
         {error && (
-          <div className="p-3 text-sm bg-destructive/10 border border-destructive/20 text-destructive-foreground dark:text-red-300 rounded-xl flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+          <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+            <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Reviewer Name */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="reviewer_name" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Your Name
+            <Label htmlFor="reviewer_name" className="text-xs font-medium text-muted-foreground">
+              Your name
             </Label>
-            <Input 
-              id="reviewer_name" 
-              name="reviewer_name" 
-              required 
-              placeholder="e.g. Rahul Sharma" 
-              className="h-11 bg-background border-border rounded-xl text-sm" 
+            <Input
+              id="reviewer_name"
+              name="reviewer_name"
+              required
+              placeholder="e.g. Rahul Sharma"
+              className="h-11 rounded-lg border-border bg-background text-sm"
               disabled={isSubmitting}
             />
           </div>
 
-          {/* Interactive Star Rating */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Food & Service Rating
+            <Label className="text-xs font-medium text-muted-foreground">
+              Rating
             </Label>
-            <div className="flex items-center gap-1.5 h-11">
+            <div className="flex h-11 items-center gap-1">
               {[1, 2, 3, 4, 5].map((starVal) => {
                 const isFilled = starVal <= activeRating;
                 return (
@@ -142,68 +132,67 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
                     onClick={() => setRating(starVal)}
                     onMouseEnter={() => setHoverRating(starVal)}
                     onMouseLeave={() => setHoverRating(null)}
-                    className="p-1 rounded-md transition-transform hover:scale-115 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="rounded-md p-1.5 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     aria-label={`Rate ${starVal} star${starVal > 1 ? 's' : ''}`}
                   >
-                    <Star 
-                      className={`w-6 h-6 transition-colors ${
-                        isFilled 
-                          ? 'fill-amber-400 text-amber-400' 
-                          : 'text-border fill-transparent hover:text-amber-400/50'
-                      }`} 
+                    <Star
+                      className={`h-5 w-5 transition-colors ${
+                        isFilled
+                          ? 'fill-primary text-primary'
+                          : 'fill-transparent text-border hover:text-primary/50'
+                      }`}
                     />
                   </button>
                 );
               })}
-              <span className="ml-2 text-xs font-medium text-muted-foreground hidden sm:inline">
+              <span className="ml-2 hidden text-xs text-muted-foreground sm:inline">
                 {RATING_DESCRIPTIONS[activeRating]}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Review Text Area */}
         <div className="space-y-1.5">
-          <div className="flex justify-between items-center">
-            <Label htmlFor="review_text" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Your Food Review
+          <div className="flex items-center justify-between">
+            <Label htmlFor="review_text" className="text-xs font-medium text-muted-foreground">
+              Your review
             </Label>
-            <span 
-              className={`text-xs tabular-nums font-mono ${
-                reviewText.length > 200 
-                  ? 'text-red-400 font-bold' 
-                  : reviewText.length >= 20 
-                    ? 'text-emerald-500 font-medium' 
+            <span
+              className={`text-xs tabular-nums ${
+                reviewText.length > 200
+                  ? 'font-semibold text-destructive'
+                  : reviewText.length >= 20
+                    ? 'text-emerald-700 dark:text-emerald-400'
                     : 'text-muted-foreground'
               }`}
             >
-              {reviewText.length} / 200 chars {reviewText.length < 20 ? `(min 20)` : ''}
+              {reviewText.length} / 200 {reviewText.length < 20 ? '(min 20)' : ''}
             </span>
           </div>
-          <Textarea 
-            id="review_text" 
-            name="review_text" 
-            required 
+          <Textarea
+            id="review_text"
+            name="review_text"
+            required
             rows={3}
             value={reviewText}
             onChange={(e) => setReviewText(e.target.value)}
-            placeholder="Share your experience (taste, quantity, pricing, preparation time)..." 
-            className="bg-background border-border rounded-xl text-sm leading-relaxed placeholder:text-muted-foreground/70" 
+            placeholder="Share what you ordered, taste, portion size, or wait time..."
+            className="rounded-lg border-border bg-background text-sm leading-relaxed placeholder:text-muted-foreground"
             disabled={isSubmitting}
           />
         </div>
 
-        <Button 
-          type="submit" 
+        <Button
+          type="submit"
           disabled={isSubmitting || reviewText.length < 20 || reviewText.length > 200}
-          className="h-11 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:opacity-50"
+          className="h-11 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90 disabled:opacity-50"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Submitting...
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submitting...
             </>
           ) : (
-            'Post Student Review'
+            'Post review'
           )}
         </Button>
       </form>
