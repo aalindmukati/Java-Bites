@@ -56,6 +56,16 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
     fontVariantNumeric: "tabular-nums"
+  mono-label:
+    fontFamily: "JetBrains Mono, monospace"
+    fontSize: "11px"
+    fontWeight: 500
+    lineHeight: 1.2
+  mono-micro:
+    fontFamily: "JetBrains Mono, monospace"
+    fontSize: "10px"
+    fontWeight: 600
+    lineHeight: 1.2
 rounded:
   none: "0px"
   sm: "2px"

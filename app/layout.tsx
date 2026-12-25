@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 import { DiwaliCelebration } from "@/components/diwali/diwali-celebration";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -109,6 +110,7 @@ export default function RootLayout({
           <DiwaliCelebration />
           <Navbar />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
       <GoogleAnalytics gaId="G-G6RHQLXCTB" />

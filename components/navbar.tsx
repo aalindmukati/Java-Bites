@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from './ui/theme-toggle';
+import { GitHubIcon } from './ui/github-icon';
 import { useDiwali } from './diwali/use-diwali';
 import { DiwaliDiya } from './diwali/diwali-diya';
 
@@ -67,6 +68,22 @@ export function Navbar() {
             Mess
           </Link>
           <div className="mx-1 h-4 w-px bg-foreground/20" aria-hidden="true" />
+          <a
+            href="https://github.com/aalindmukati"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Aalind's GitHub profile"
+            title="View on GitHub"
+            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-sm border border-foreground/20 bg-card text-foreground transition-colors hover:border-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <GitHubIcon className="h-4 w-4" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-full mt-2 hidden whitespace-nowrap rounded-sm border border-foreground/20 bg-foreground px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+            >
+              View on GitHub
+            </span>
+          </a>
           <ThemeToggle />
         </nav>
       </div>
