@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef, useEffect, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import Fuse from 'fuse.js';
+import type Fuse from 'fuse.js';
 import { Search, Store, ArrowRight, Loader2, X } from 'lucide-react';
 import { VegIndicator } from './ui/veg-indicator';
 
@@ -96,8 +96,14 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
     return items;
   }, [vendors]);
 
-  const fuse = useMemo(() => {
-    return new Fuse(searchIndex, {
+  const [fuseInstance, setFuseInstance] = useState<Fuse<SearchItem> | null>(null);
+  const loadingFuseRef = useRef(false);
+
+  const ensureFuseLoaded = async () => {
+    if (fuseInstance || loadingFuseRef.current) return;
+    loadingFuseRef.current = true;
+    const { default: FuseModule } = await import('fuse.js');
+    const instance = new FuseModule(searchIndex, {
       keys: [
         { name: 'name', weight: 0.6 },
         { name: 'vendorName', weight: 0.3 },
@@ -108,13 +114,25 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
       includeScore: true,
       minMatchCharLength: 2,
     });
-  }, [searchIndex]);
+    setFuseInstance(instance);
+    loadingFuseRef.current = false;
+  };
 
   const results = useMemo(() => {
-    const trimmed = query.trim();
+    const trimmed = query.trim().toLowerCase();
     if (!trimmed || trimmed.length < 2) return [];
-    return fuse.search(trimmed).slice(0, 8).map((res) => res.item);
-  }, [query, fuse]);
+    if (fuseInstance) {
+      return fuseInstance.search(trimmed).slice(0, 8).map((res) => res.item);
+    }
+    // Instant lightweight fallback while Fuse.js chunk is loading
+    return searchIndex
+      .filter(
+        (item) =>
+          item.name.toLowerCase().includes(trimmed) ||
+          item.vendorName.toLowerCase().includes(trimmed)
+      )
+      .slice(0, 8);
+  }, [query, fuseInstance, searchIndex]);
 
   const { vendorResults, dishResults } = useMemo(() => {
     const v: SearchItem[] = [];
@@ -191,11 +209,15 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
           aria-autocomplete="list"
           value={query}
           onChange={(e) => {
+            void ensureFuseLoaded();
             setQuery(e.target.value);
             setHighlightedIndex(-1);
             setIsOpen(true);
           }}
-          onFocus={() => setIsOpen(true)}
+          onFocus={() => {
+            void ensureFuseLoaded();
+            setIsOpen(true);
+          }}
           onKeyDown={handleKeyDown}
           placeholder="Search stalls, dishes, or cuisines..."
           className="h-12 w-full rounded-sm border border-foreground/30 bg-card pl-10 pr-10 text-base text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-150 hover:border-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 sm:text-sm"
@@ -227,6 +249,7 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
             key={chip}
             type="button"
             onClick={() => {
+              void ensureFuseLoaded();
               setQuery(chip);
               setHighlightedIndex(-1);
               setIsOpen(true);

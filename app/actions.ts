@@ -1,7 +1,7 @@
 'use server'
 
 import { supabase } from '@/lib/supabase';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { slugify } from '@/lib/utils';
 
 export async function submitReview(formData: FormData) {
@@ -32,10 +32,13 @@ export async function submitReview(formData: FormData) {
     throw new Error('Failed to submit review. Please try again later.');
   }
 
+  revalidateTag('reviews');
   if (vendor_slug) {
     revalidatePath(`/vendors/${vendor_slug}`);
   }
   revalidatePath(`/vendors/${vendor_id}`);
+  revalidatePath('/');
+  revalidatePath('/vendors');
 }
 
 
@@ -52,6 +55,7 @@ export async function addVendor(formData: FormData) {
     is_open: formData.get('is_open') === 'on',
   })
 
+  revalidateTag('vendors')
   revalidatePath('/')
   revalidatePath('/vendors')
 }
@@ -65,5 +69,7 @@ export async function addMenuItem(formData: FormData) {
     is_veg: formData.get('is_veg') === 'on',
   })
 
+  revalidateTag('menu_items')
   revalidatePath('/')
+  revalidatePath('/vendors')
 }

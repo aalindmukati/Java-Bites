@@ -1,38 +1,12 @@
 import { Suspense } from 'react';
-import { getVendors } from '@/lib/data';
+import { getVendorsWithRatings } from '@/lib/data';
 import { VendorsList } from '@/components/vendors-list';
-import { supabase } from '@/lib/supabase';
 
-export const dynamic = 'force-dynamic';
-
-interface ReviewRow {
-  rating: number;
-}
+export const revalidate = 60;
 
 export default async function VendorsPage() {
-  const vendors = await getVendors();
-
-  const vendorsWithRatings = await Promise.all(
-    vendors.map(async (vendor) => {
-      const { data: reviews } = await supabase
-        .from('reviews')
-        .select('rating')
-        .eq('vendor_id', vendor.id);
-
-      const reviewList = (reviews as ReviewRow[] | null) || [];
-      const avg =
-        reviewList.length > 0
-          ? reviewList.reduce((sum: number, r: ReviewRow) => sum + r.rating, 0) /
-            reviewList.length
-          : 0;
-
-      return {
-        ...vendor,
-        avgRating: avg,
-        reviewCount: reviewList.length,
-      };
-    })
-  );
+  const vendorsWithRatings = await getVendorsWithRatings();
+  const vendors = vendorsWithRatings;
 
   const uniqueCuisines = Array.from(
     new Set(vendors.map((v) => v.cuisine_type).filter(Boolean))

@@ -1,30 +1,35 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { useDiwali } from './use-diwali';
-import { DiwaliBanner } from './diwali-banner';
-import { DiwaliFireworks } from './diwali-fireworks';
-import { DiwaliSparkles } from './diwali-sparkles';
+
+const DiwaliBanner = dynamic(
+  () => import('./diwali-banner').then((m) => m.DiwaliBanner),
+  { ssr: false }
+);
+const DiwaliFireworks = dynamic(
+  () => import('./diwali-fireworks').then((m) => m.DiwaliFireworks),
+  { ssr: false }
+);
+const DiwaliSparkles = dynamic(
+  () => import('./diwali-sparkles').then((m) => m.DiwaliSparkles),
+  { ssr: false }
+);
 
 export function DiwaliCelebration() {
   const { isActive, isMounted, remainingMs } = useDiwali();
 
-  // If unmounted (SSR / initial hydration) or not active, render nothing
+  // If unmounted (SSR / initial hydration) or not active, render nothing & load 0 Diwali chunks
   if (!isMounted || !isActive) {
     return null;
   }
 
   return (
     <>
-      {/* Subtle Diwali Announcement Banner */}
       <DiwaliBanner remainingMs={remainingMs} />
-
-      {/* Occasional subtle background sparkles */}
       <DiwaliSparkles />
-
-      {/* Click-triggered mini fireworks on interactive elements */}
       <DiwaliFireworks />
     </>
   );
 }
-

@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { isUuid } from '@/lib/utils';
 import { VendorDetailClient } from './vendor-detail-client';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 interface PageProps {
   params: Promise<{ slug: string }> | { slug: string };
