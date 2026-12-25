@@ -40,12 +40,15 @@ export default async function VendorsPage() {
 
   return (
     <main className="min-h-screen bg-background pb-24">
-      <div className="mx-auto max-w-6xl px-5 pb-6 pt-10 sm:px-6 sm:pt-12">
-        <h1 className="text-3xl font-semibold tracking-[-0.025em] text-foreground sm:text-4xl">
-          Campus Food Stalls
+      <div className="mx-auto max-w-6xl px-4 pb-6 pt-8 sm:px-6 sm:pt-12">
+        <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+          SRMIST Java Food Court · {vendors.length} Counters
+        </span>
+        <h1 className="mt-1 font-display text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-5xl">
+          The Food Index
         </h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Browse every counter at the SRM Java food court, compare menu prices, and filter by cuisine or budget.
+          Browse every stall, compare counter prices, and filter by cuisine, budget, or dietary preference.
         </p>
       </div>
 

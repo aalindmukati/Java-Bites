@@ -35,16 +35,21 @@ export function AnnouncementBanner() {
   if (isDismissed) return null;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
-      <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3 text-xs sm:text-sm">
-        <p className="text-muted-foreground leading-relaxed">
-          <span className="font-medium text-foreground">Verified campus menus.</span>{' '}
-          Prices and stall timings are checked directly at the SRM Java food court. Spot an outdated item? Let us know.
-        </p>
+    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="flex items-center justify-between gap-4 rounded-sm border border-foreground/20 bg-card px-4 py-3 text-xs sm:text-sm">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="shrink-0 rounded-sm bg-acid px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-acid-foreground">
+            LIVE
+          </span>
+          <p className="text-muted-foreground leading-snug">
+            <span className="font-medium text-foreground">Counter-checked menus.</span>{' '}
+            Prices and stall timings are verified at the SRM Java food court.
+          </p>
+        </div>
         <button
           type="button"
           onClick={handleDismiss}
-          className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          className="shrink-0 rounded-sm p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           aria-label="Dismiss notice"
         >
           <X className="h-4 w-4" />

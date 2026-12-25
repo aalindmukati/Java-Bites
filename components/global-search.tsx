@@ -60,7 +60,6 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
-  // Flatten vendors and menu items into a searchable index
   const searchIndex = useMemo<SearchItem[]>(() => {
     const items: SearchItem[] = [];
 
@@ -137,10 +136,6 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  useEffect(() => {
-    setHighlightedIndex(-1);
-  }, [results]);
-
   const handleSelect = (item: SearchItem) => {
     setPendingId(item.id);
     startTransition(() => {
@@ -197,22 +192,24 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setHighlightedIndex(-1);
             setIsOpen(true);
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder="Search stalls, dishes, or cuisines..."
-          className="h-12 w-full rounded-lg border border-border bg-card pl-10 pr-10 text-base text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-150 hover:border-foreground/25 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
+          className="h-12 w-full rounded-sm border border-foreground/30 bg-card pl-10 pr-10 text-base text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-150 hover:border-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 sm:text-sm"
         />
         {query && (
           <button
             type="button"
             onClick={() => {
               setQuery('');
+              setHighlightedIndex(-1);
               setIsOpen(false);
               inputRef.current?.focus();
             }}
-            className="absolute right-3 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="absolute right-3 rounded-sm p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />
@@ -221,18 +218,21 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
       </div>
 
       {/* Quick Search Chips */}
-      <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-        <span className="mr-1 shrink-0 text-xs text-muted-foreground">Try:</span>
+      <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        <span className="mr-1 shrink-0 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+          Try:
+        </span>
         {POPULAR_SEARCH_CHIPS.map((chip) => (
           <button
             key={chip}
             type="button"
             onClick={() => {
               setQuery(chip);
+              setHighlightedIndex(-1);
               setIsOpen(true);
               inputRef.current?.focus();
             }}
-            className="shrink-0 rounded-md border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+            className="shrink-0 rounded-sm border border-foreground/20 bg-card px-2.5 py-1 font-mono text-xs text-foreground transition-colors hover:border-foreground hover:bg-acid hover:text-acid-foreground"
           >
             {chip}
           </button>
@@ -244,7 +244,7 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
         <div
           id="global-search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-border bg-popover shadow-lg animate-in fade-in-0 duration-150"
+          className="absolute left-0 right-0 top-full z-50 mt-1.5 overflow-hidden rounded-sm border border-foreground/30 bg-popover shadow-lg animate-in fade-in-0 duration-150"
         >
           {results.length > 0 ? (
             <div className="divide-y divide-border">
@@ -252,7 +252,7 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
                 {/* Stalls */}
                 {vendorResults.length > 0 && (
                   <div>
-                    <div className="bg-secondary/60 px-4 py-1.5 text-xs font-medium text-muted-foreground">
+                    <div className="bg-secondary px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                       Stalls ({vendorResults.length})
                     </div>
                     {vendorResults.map((item) => {
@@ -273,14 +273,14 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-secondary text-foreground">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-foreground/15 bg-background text-foreground">
                               <Store className="h-4 w-4" />
                             </div>
                             <div className="min-w-0">
-                              <div className="truncate text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                              <div className="truncate font-display text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
                                 {item.name}
                               </div>
-                              <div className="truncate text-xs text-muted-foreground">
+                              <div className="truncate font-mono text-[11px] text-muted-foreground">
                                 {item.cuisine} {item.location ? `· ${item.location}` : ''}
                               </div>
                             </div>
@@ -299,7 +299,7 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
                 {/* Dishes */}
                 {dishResults.length > 0 && (
                   <div>
-                    <div className="bg-secondary/60 px-4 py-1.5 text-xs font-medium text-muted-foreground">
+                    <div className="bg-secondary px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                       Dishes ({dishResults.length})
                     </div>
                     {dishResults.map((item) => {
@@ -320,21 +320,21 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-secondary">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-foreground/15 bg-background">
                               <VegIndicator value={item.isVeg} />
                             </div>
                             <div className="min-w-0">
                               <div className="truncate text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                                 {item.name}
                               </div>
-                              <div className="truncate text-xs text-muted-foreground">
+                              <div className="truncate font-mono text-[11px] text-muted-foreground">
                                 {item.vendorName}
                               </div>
                             </div>
                           </div>
                           <div className="flex shrink-0 items-center gap-2.5">
                             {item.price !== undefined && (
-                              <span className="text-sm font-semibold tabular-nums text-foreground">
+                              <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
                                 ₹{item.price}
                               </span>
                             )}
@@ -355,7 +355,7 @@ export function GlobalSearch({ vendors }: GlobalSearchProps) {
                 type="button"
                 onClick={handleViewAll}
                 disabled={isPending}
-                className="flex w-full items-center justify-between bg-secondary/40 px-4 py-3 text-left text-xs font-medium text-primary transition-colors hover:bg-secondary/70"
+                className="flex w-full items-center justify-between bg-secondary/50 px-4 py-3 text-left font-mono text-xs font-medium uppercase tracking-wider text-primary transition-colors hover:bg-secondary"
               >
                 <span>See all results for &ldquo;{query.trim()}&rdquo;</span>
                 {isPending && pendingId === 'view-all' ? (

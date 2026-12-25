@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Coffee, Utensils, CupSoda, Moon, AlertCircle } from 'lucide-react';
 import { VegIndicator } from '@/components/ui/veg-indicator';
@@ -17,6 +17,18 @@ const WEEKDAYS = [
 ];
 
 const SHORT_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function getClientDayIndex() {
+  return new Date().getDay();
+}
+
+function getServerDayIndex() {
+  return -1;
+}
 
 function getItemDietType(name: string): 'veg' | 'non-veg' | 'both' {
   const lower = name.toLowerCase();
@@ -41,17 +53,15 @@ function getItemDietType(name: string): 'veg' | 'non-veg' | 'both' {
 }
 
 export function MessDashboard() {
-  const [selectedDay, setSelectedDay] = useState<string>('Monday');
-  const [detectedToday, setDetectedToday] = useState<string>('Monday');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const todayIndex = new Date().getDay();
-    const todayName = WEEKDAYS[todayIndex];
-    setSelectedDay(todayName);
-    setDetectedToday(todayName);
-    setMounted(true);
-  }, []);
+  const clientDayIndex = useSyncExternalStore(
+    subscribeNoop,
+    getClientDayIndex,
+    getServerDayIndex
+  );
+  const mounted = clientDayIndex !== -1;
+  const detectedToday = mounted ? WEEKDAYS[clientDayIndex] : 'Monday';
+  const [userSelectedDay, setUserSelectedDay] = useState<string | null>(null);
+  const selectedDay = userSelectedDay ?? detectedToday;
 
   const menu = messMenu[selectedDay] || messMenu.Monday;
 
@@ -89,19 +99,22 @@ export function MessDashboard() {
   return (
     <main className="min-h-screen bg-background pb-24 text-foreground">
       {/* Header */}
-      <section className="border-b border-border bg-card px-5 pt-8 pb-8 sm:px-6 sm:pt-10">
+      <section className="border-b border-foreground/20 bg-card px-4 pt-8 pb-8 sm:px-6 sm:pt-10">
         <div className="mx-auto max-w-5xl">
           <Link
             href="/"
-            className="mb-5 inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="mb-5 inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-3.5 w-3.5" />
             <span>Home</span>
           </Link>
 
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h1 className="text-3xl font-semibold tracking-[-0.025em] text-foreground sm:text-4xl">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+                Hostel Dining Schedule
+              </span>
+              <h1 className="mt-1 font-display text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-5xl">
                 Today&apos;s Mess Menu
               </h1>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -109,27 +122,27 @@ export function MessDashboard() {
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 self-start rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground md:self-auto">
+            <div className="inline-flex items-center gap-2 self-start rounded-sm border border-foreground/25 bg-background px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider text-foreground md:self-auto">
               <Calendar className="h-4 w-4 text-primary" />
               <span>
                 {mounted && selectedDay === detectedToday
-                  ? `Showing today (${selectedDay})`
-                  : `Viewing ${selectedDay}`}
+                  ? `Today · ${selectedDay}`
+                  : selectedDay}
               </span>
             </div>
           </div>
 
           {/* Day Selector */}
-          <div className="mt-8 border-t border-border pt-5">
+          <div className="mt-8 border-t border-foreground/15 pt-5">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 Day of week
               </span>
               {mounted && selectedDay !== detectedToday && (
                 <button
                   type="button"
-                  onClick={() => setSelectedDay(detectedToday)}
-                  className="text-xs font-medium text-primary hover:underline"
+                  onClick={() => setUserSelectedDay(detectedToday)}
+                  className="font-mono text-xs font-medium uppercase tracking-wider text-primary hover:underline"
                 >
                   Jump to today ({detectedToday})
                 </button>
@@ -145,22 +158,16 @@ export function MessDashboard() {
                   <button
                     key={day}
                     type="button"
-                    onClick={() => setSelectedDay(day)}
-                    className={`flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
+                    onClick={() => setUserSelectedDay(day)}
+                    className={`flex min-h-[40px] shrink-0 items-center gap-2 rounded-sm px-3.5 py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
                       isSelected
-                        ? 'bg-foreground text-background'
-                        : 'border border-border bg-background text-muted-foreground hover:border-foreground/25 hover:text-foreground'
+                        ? 'bg-foreground font-semibold text-background'
+                        : 'border border-foreground/20 bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
                     }`}
                   >
                     <span>{SHORT_WEEKDAYS[idx]}</span>
                     {isToday && (
-                      <span
-                        className={`rounded px-1.5 py-0.5 text-xs font-medium ${
-                          isSelected
-                            ? 'bg-background/20 text-background'
-                            : 'bg-primary/10 text-primary'
-                        }`}
-                      >
+                      <span className="rounded-sm bg-acid px-1.5 py-0.5 text-[10px] font-bold text-acid-foreground">
                         Today
                       </span>
                     )}
@@ -173,7 +180,7 @@ export function MessDashboard() {
       </section>
 
       {/* Meals Grid */}
-      <section className="mx-auto mt-8 max-w-5xl px-5 sm:px-6">
+      <section className="mx-auto mt-8 max-w-5xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {categories.map((cat) => {
             const IconComponent = cat.icon;
@@ -181,27 +188,27 @@ export function MessDashboard() {
             return (
               <div
                 key={cat.key}
-                className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 sm:p-6"
+                className="flex flex-col justify-between rounded-sm border border-foreground/20 bg-card p-5 sm:p-6"
               >
                 <div>
-                  <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
+                  <div className="mb-4 flex items-center justify-between border-b border-foreground/15 pb-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-primary">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-foreground/15 bg-background text-primary">
                         <IconComponent className="h-4 w-4" />
                       </div>
                       <div>
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="font-display text-lg font-bold uppercase text-foreground">
                           {cat.title}
                         </h2>
-                        <p className="text-xs text-muted-foreground">{cat.subtitle}</p>
+                        <p className="font-mono text-[11px] text-muted-foreground">{cat.subtitle}</p>
                       </div>
                     </div>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="font-mono text-xs text-muted-foreground">
                       {cat.items.length} items
                     </span>
                   </div>
 
-                  <ul className="divide-y divide-border/60">
+                  <ul className="divide-y divide-border/70">
                     {cat.items.map((item, idx) => {
                       const diet = getItemDietType(item);
 
@@ -233,21 +240,21 @@ export function MessDashboard() {
 
         {/* Notices */}
         <div className="mt-10 space-y-4">
-          <div className="flex flex-col justify-between gap-3 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 rounded-sm border border-foreground/20 bg-card p-5 sm:flex-row sm:items-center">
             <div>
-              <h3 className="text-sm font-semibold text-foreground">
+              <h3 className="font-display text-base font-bold uppercase text-foreground">
                 Bi-weekly special
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 Served on the 2nd &amp; 4th Wednesday of each month: Chicken Biryani &amp; Paneer Biryani for lunch.
               </p>
             </div>
-            <span className="shrink-0 self-start rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary sm:self-auto">
+            <span className="shrink-0 self-start rounded-sm bg-acid px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-acid-foreground sm:self-auto">
               2nd &amp; 4th Wed
             </span>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card p-4 text-xs text-muted-foreground">
+          <div className="flex items-start gap-2.5 rounded-sm border border-foreground/20 bg-card p-4 text-xs text-muted-foreground">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <p className="leading-relaxed">
               Special items (Chicken, Egg, Sweets, Fruits, Ice Cream) are limited per student as per mess regulations. Daily vegetable dishes depend on seasonal availability.

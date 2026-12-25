@@ -83,9 +83,9 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
   };
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
+    <div className="rounded-sm border border-foreground/20 bg-card p-5 sm:p-6">
       {toastMessage && (
-        <div className="mb-5 flex items-center gap-2.5 rounded-lg border border-emerald-600/30 bg-emerald-500/10 p-3.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+        <div className="mb-5 flex items-center gap-2.5 rounded-sm border border-emerald-700/30 bg-emerald-500/10 p-3.5 text-sm font-medium text-emerald-800 dark:text-emerald-400">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -97,7 +97,7 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
         <input type="hidden" name="rating" value={rating} />
 
         {error && (
-          <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+          <div className="flex items-center gap-2 rounded-sm border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -105,7 +105,7 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="reviewer_name" className="text-xs font-medium text-muted-foreground">
+            <Label htmlFor="reviewer_name" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
               Your name
             </Label>
             <Input
@@ -113,13 +113,13 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
               name="reviewer_name"
               required
               placeholder="e.g. Rahul Sharma"
-              className="h-11 rounded-lg border-border bg-background text-sm"
+              className="h-11 rounded-sm border-foreground/30 bg-background text-sm"
               disabled={isSubmitting}
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-medium text-muted-foreground">
+            <Label className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
               Rating
             </Label>
             <div className="flex h-11 items-center gap-1">
@@ -132,7 +132,7 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
                     onClick={() => setRating(starVal)}
                     onMouseEnter={() => setHoverRating(starVal)}
                     onMouseLeave={() => setHoverRating(null)}
-                    className="rounded-md p-1.5 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="rounded-sm p-1.5 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     aria-label={`Rate ${starVal} star${starVal > 1 ? 's' : ''}`}
                   >
                     <Star
@@ -145,7 +145,7 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
                   </button>
                 );
               })}
-              <span className="ml-2 hidden text-xs text-muted-foreground sm:inline">
+              <span className="ml-2 hidden font-mono text-xs text-muted-foreground sm:inline">
                 {RATING_DESCRIPTIONS[activeRating]}
               </span>
             </div>
@@ -154,11 +154,11 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label htmlFor="review_text" className="text-xs font-medium text-muted-foreground">
+            <Label htmlFor="review_text" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
               Your review
             </Label>
             <span
-              className={`text-xs tabular-nums ${
+              className={`font-mono text-xs tabular-nums ${
                 reviewText.length > 200
                   ? 'font-semibold text-destructive'
                   : reviewText.length >= 20
@@ -177,7 +177,7 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
             value={reviewText}
             onChange={(e) => setReviewText(e.target.value)}
             placeholder="Share what you ordered, taste, portion size, or wait time..."
-            className="rounded-lg border-border bg-background text-sm leading-relaxed placeholder:text-muted-foreground"
+            className="rounded-sm border-foreground/30 bg-background text-sm leading-relaxed placeholder:text-muted-foreground"
             disabled={isSubmitting}
           />
         </div>
@@ -185,7 +185,7 @@ export function ReviewForm({ vendorId, vendorSlug }: { vendorId: string; vendorS
         <Button
           type="submit"
           disabled={isSubmitting || reviewText.length < 20 || reviewText.length > 200}
-          className="h-11 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90 disabled:opacity-50"
+          className="h-11 rounded-sm bg-foreground px-5 font-mono text-xs font-medium uppercase tracking-wider text-background transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
         >
           {isSubmitting ? (
             <>

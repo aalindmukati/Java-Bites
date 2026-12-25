@@ -28,7 +28,7 @@ export function ThemeToggle() {
       <Button
         variant="ghost"
         size="icon"
-        className="h-9 w-9 rounded-lg border border-border bg-card text-muted-foreground"
+        className="h-9 w-9 rounded-sm border border-foreground/20 bg-card text-muted-foreground"
         aria-label="Toggle color theme"
       >
         <Moon className="h-4 w-4" />
@@ -43,12 +43,12 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="h-9 w-9 rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"
+      className="h-9 w-9 rounded-sm border border-foreground/20 bg-card text-foreground transition-colors hover:border-foreground hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 text-primary" />
+        <Sun className="h-4 w-4 text-acid" />
       ) : (
         <Moon className="h-4 w-4 text-foreground" />
       )}

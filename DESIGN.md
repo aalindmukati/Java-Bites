@@ -1,70 +1,66 @@
 ---
-name: Java Bites 2.0 Design System
-description: Editorial Minimalism × Premium Food Discovery for SRMIST Java Food Court
+name: Java Bites 3.0 Design System
+description: Campus Food Culture × Editorial Brutalism for SRMIST Java Food Court
 colors:
-  primary: "#D97736"
-  primary-hover: "#C26528"
-  neutral-bg: "#F7F5F0"
-  neutral-surface: "#FFFFFF"
-  neutral-elevated: "#EFECE6"
-  text-primary: "#20201E"
-  text-muted: "#85847D"
-  border-default: "#E8E4DC"
-  border-subtle: "#EFECE6"
+  paper-bg: "#F2EBDD"
+  primary-ink: "#171714"
+  primary-accent: "#E64B35"
+  secondary-accent: "#D7E85A"
+  surface: "#FFFFFF"
+  muted-text: "#77766F"
+  border: "#D8D1C4"
   veg: "#15803D"
   non-veg: "#B91C1C"
-  star: "#D97736"
-  dark-bg: "#161513"
-  dark-surface: "#1E1C1A"
-  dark-text: "#EFE9DE"
-  dark-muted: "#9E9B93"
-  dark-border: "#2E2B27"
+  dark-bg: "#141412"
+  dark-surface: "#1D1C19"
+  dark-text: "#F2EBDD"
+  dark-muted: "#9A978E"
+  dark-border: "#2E2D28"
 typography:
   display:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.03em"
+    fontFamily: "Space Grotesk, sans-serif"
+    fontSize: "3.5rem"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   heading-1:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "2.25rem"
-    fontWeight: 600
-    lineHeight: 1.15
+    fontWeight: 700
+    lineHeight: 1.08
     letterSpacing: "-0.025em"
   heading-2:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 600
-    lineHeight: 1.25
+    lineHeight: 1.2
     letterSpacing: "-0.02em"
   heading-3:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
-    lineHeight: 1.35
+    lineHeight: 1.3
   body:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.55
   body-sm:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
-    lineHeight: 1.5
-  price:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 600
-    lineHeight: 1
+    lineHeight: 1.45
+  mono:
+    fontFamily: "JetBrains Mono, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: 1.2
     fontVariantNumeric: "tabular-nums"
 rounded:
-  sm: "4px"
-  md: "8px"
-  lg: "12px"
-  xl: "16px"
-  full: "9999px"
+  none: "0px"
+  sm: "2px"
+  md: "4px"
+  lg: "6px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -76,73 +72,47 @@ spacing:
   "3xl": "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.text-primary}"
-    textColor: "{colors.neutral-surface}"
-    rounded: "{rounded.md}"
+    backgroundColor: "{colors.primary-ink}"
+    textColor: "{colors.paper-bg}"
+    rounded: "{rounded.sm}"
     padding: "10px 18px"
   button-accent:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.neutral-surface}"
-    rounded: "{rounded.md}"
+    backgroundColor: "{colors.primary-accent}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.sm}"
     padding: "10px 18px"
   button-outline:
-    backgroundColor: "{colors.neutral-surface}"
-    textColor: "{colors.text-primary}"
-    rounded: "{rounded.md}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-ink}"
+    rounded: "{rounded.sm}"
     padding: "10px 18px"
   badge:
     rounded: "{rounded.sm}"
-    padding: "4px 8px"
+    padding: "2px 8px"
 ---
 
 ## Overview
 
-Java Bites 2.0 pairs **Editorial Minimalism** with **Campus Food Discovery**. Designed for SRMIST students, it prioritizes fast scanning, generous whitespace, warm paper-and-ink contrast, and authentic food photography—using `#D97736` burnt-ochre orange sparingly for key actions and indicators.
+Java Bites 3.0 embodies **Campus Food Culture × Editorial Brutalism**—an independent campus food publication backed by a fast, scannable directory for SRMIST students. Warm paper (`#F2EBDD`) and deep ink (`#171714`) ground the system, while chilli red (`#E64B35`) and acid yellow (`#D7E85A`) provide sharp editorial punctuation.
 
 ## Colors
 
-- **Primary Background:** `#F7F5F0` (Warm Stone Paper) / `#161513` (Dark Mode)
-- **Surface:** `#FFFFFF` (Crisp White) / `#1E1C1A` (Dark Mode)
-- **Primary Text:** `#20201E` (Warm Charcoal Ink) / `#EFE9DE` (Dark Mode)
-- **Secondary Text:** `#85847D` (Muted Slate Stone) / `#9E9B93` (Dark Mode)
-- **Accent:** `#D97736` (Spiced Terracotta/Ochre) — used sparingly for primary focus, active indicators, and key calls to action.
-- **Borders:** `#E8E4DC` (Warm Hairline) / `#2E2B27` (Dark Mode)
+- **Paper Background:** `#F2EBDD`
+- **Primary Ink:** `#171714`
+- **Primary Accent (Chilli Red):** `#E64B35`
+- **Secondary Accent (Acid Yellow):** `#D7E85A` (used sparingly for live status and key highlights)
+- **White Surface:** `#FFFFFF`
+- **Muted Text:** `#77766F`
+- **Border:** `#D8D1C4`
 
 ## Typography
 
-- **Font Family:** `Inter` with crisp optical tracking (`-0.025em` to `-0.03em` on display headings).
-- **Hierarchy:** Clear contrast between editorial display headlines, `1.5rem` section headings, `0.9375rem` body copy, and `0.8125rem` metadata.
-- **Numerals:** All prices and ratings use `tabular-nums` so columns align cleanly.
+- **Display (`Space Grotesk`):** Confident, tightly tracked (`-0.035em`) editorial headlines and section titles.
+- **Body (`Inter`):** Clean, legible UI copy and dish names.
+- **Mono (`JetBrains Mono`):** Prices (`₹80`), stall codes, timings, and metadata labels with `tabular-nums`.
 
-## Layout
+## Layout & Shapes
 
-- **Max Container:** `max-w-6xl` (1152px) across discovery pages; `max-w-5xl` (1024px) for vendor detail and mess schedule pages.
-- **Whitespace:** Generous vertical rhythm (`py-12` to `py-16`) and clean hairline dividers (`border-border`) instead of stacked boxes.
-
-## Elevation & Depth
-
-- Flat, editorial layering using `#F7F5F0` canvas, `#FFFFFF` cards, and `1px` `#E8E4DC` borders.
-- Avoid heavy drop shadows, colored glows, and decorative glassmorphism.
-
-## Shapes
-
-- Restrained border radii: `8px` (`rounded-lg`) for inputs, buttons, and chips; `12px` (`rounded-xl`) for vendor cards and menu containers.
-
-## Components
-
-- **Navbar:** Minimal sticky header (`h-16`) with brand mark, `Stalls` and `Today's Mess` links, and theme toggle.
-- **Search:** Clean, high-contrast `#FFFFFF` input with instant fuzzy results grouped by Stalls and Dishes.
-- **Vendor Cards:** Photography-led `aspect-[4/3]` cards with prominent name, subtle open/closed status, and stall location.
-- **Menu Rows:** Hairline-divided rows with Veg/Non-Veg indicator, dish name, and right-aligned tabular price.
-
-## Do's and Don'ts
-
-### Do's
-- Lead with food photography, clear stall names, and scannable prices.
-- Use generous whitespace and hairline borders to organize dense menus.
-- Keep touch targets comfortable (minimum 40–44px for interactive controls).
-
-### Don'ts
-- Don't use kickers/eyebrows above headings.
-- Don't add decorative blobs, gradient text, or glassmorphism overlays.
-- Don't hide essential stall info behind hover-only interactions.
+- Sharp, printed-menu geometry (`0px`–`4px` radii) and crisp `1px` borders (`#D8D1C4` / `#171714`).
+- Asymmetric editorial grids on the homepage; clean high-density tables and lists on vendor menus.
+- Zero glassmorphism, zero soft SaaS shadows, zero decorative blobs.

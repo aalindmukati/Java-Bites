@@ -12,9 +12,6 @@ interface ReviewRow {
   rating: number;
 }
 
-const FALLBACK_IMAGE =
-  'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop';
-
 export default async function Home() {
   const vendors = await getVendors();
 
@@ -46,7 +43,7 @@ export default async function Home() {
 
   const heroFeaturedVendor = popularVendors[0] || vendorsWithRatings[0];
 
-  // Stalls with real menu items priced at ₹100 or under
+  // Real stalls with menu items priced at ₹100 or under
   const budgetVendors = vendorsWithRatings
     .filter((v) => v.menu_items && v.menu_items.some((item) => item.price <= 100))
     .map((v) => {
@@ -69,57 +66,81 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-background pb-24">
-      {/* 1. Editorial Hero with Search & Featured Photography */}
-      <HeroGeometric vendors={vendors} featuredVendor={heroFeaturedVendor} />
+      {/* 1. Cover Story Hero */}
+      <HeroGeometric
+        vendors={vendors}
+        featuredVendor={heroFeaturedVendor}
+        cuisines={uniqueCuisines}
+      />
 
-      {/* 2. Restrained Notice */}
+      {/* 2. Live Notice */}
       <div className="mt-8">
         <AnnouncementBanner />
       </div>
 
-      {/* 3. Popular Stalls */}
-      <section className="mx-auto mt-14 max-w-6xl px-5 sm:px-6">
-        <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-4">
-          <h2 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">
-            Popular around Java
-          </h2>
+      {/* 3. Section 01 — The Food Index (Popular Stalls) */}
+      <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
+        <div className="mb-6 flex items-end justify-between gap-4 border-b border-foreground/20 pb-3">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+              01 / Campus Index
+            </span>
+            <h2 className="mt-1 font-display text-2xl font-bold uppercase tracking-[-0.02em] text-foreground sm:text-3xl">
+              Popular around Java
+            </h2>
+          </div>
           <Link
             href="/vendors"
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-foreground hover:text-primary transition-colors"
           >
-            All stalls <ArrowRight className="h-4 w-4" />
+            All stalls <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-          {popularVendors.map((vendor) => (
+        {/* Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {popularVendors.map((vendor, idx) => (
             <Link
               key={vendor.id}
               href={`/vendors/${vendor.slug || vendor.id}`}
-              className="group block overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/25"
+              className="group flex flex-col overflow-hidden rounded-sm border border-foreground/20 bg-card transition-colors hover:border-foreground"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
-                <Image
-                  src={vendor.image_url || FALLBACK_IMAGE}
-                  alt={vendor.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                />
+              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-foreground/15 bg-secondary">
+                {vendor.image_url ? (
+                  <Image
+                    src={vendor.image_url}
+                    alt={vendor.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col justify-between bg-foreground p-4 text-background">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-acid">
+                      0{idx + 1} / {vendor.cuisine_type || 'Food Stall'}
+                    </span>
+                    <span className="font-display text-2xl font-bold uppercase">
+                      {vendor.name}
+                    </span>
+                  </div>
+                )}
+                <div className="absolute left-3 top-3 rounded-sm bg-foreground/90 px-2 py-0.5 font-mono text-[10px] font-medium text-background">
+                  0{idx + 1}
+                </div>
               </div>
 
-              <div className="p-4">
+              <div className="flex flex-1 flex-col justify-between p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base font-semibold tracking-[-0.01em] text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-foreground group-hover:text-primary transition-colors">
                     {vendor.name}
                   </h3>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium tabular-nums text-foreground">
-                    <Star className="h-3.5 w-3.5 fill-primary text-primary" />
-                    {vendor.avgRating > 0 ? vendor.avgRating.toFixed(1) : 'New'}
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-sm border border-foreground/20 bg-background px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-foreground">
+                    <Star className="h-3 w-3 fill-primary text-primary" />
+                    {vendor.avgRating > 0 ? vendor.avgRating.toFixed(1) : 'NEW'}
                   </span>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[11px] uppercase text-muted-foreground">
                   <span className="truncate">{vendor.cuisine_type || 'Food Court'}</span>
                   <span className="flex shrink-0 items-center gap-1 truncate">
                     <MapPin className="h-3 w-3" />
@@ -132,47 +153,47 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. Budget-Friendly Meals (Under ₹100) */}
+      {/* 4. Section 02 — Budget Picks (Under ₹100) */}
       {budgetVendors.length > 0 && (
-        <section className="mx-auto mt-16 max-w-6xl px-5 sm:px-6">
-          <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-4">
+        <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-foreground/20 pb-3">
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+                02 / Student Budget
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-bold uppercase tracking-[-0.02em] text-foreground sm:text-3xl">
                 Meals under ₹100
               </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Stalls with everyday student picks priced at ₹100 or less.
-              </p>
             </div>
             <Link
               href="/vendors?budget=under100"
-              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-foreground hover:text-primary transition-colors"
             >
-              See all <ArrowRight className="h-4 w-4" />
+              See all <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 divide-y divide-foreground/15 overflow-hidden rounded-sm border border-foreground/20 bg-card sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
             {budgetVendors.map((vendor) => (
               <Link
                 key={vendor.id}
                 href={`/vendors/${vendor.slug || vendor.id}`}
-                className="group flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/25"
+                className="group flex flex-col justify-between p-5 transition-colors hover:bg-secondary/50"
               >
                 <div>
-                  <div className="text-xs text-muted-foreground">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     {vendor.cuisine_type || 'Food Stall'}
-                  </div>
-                  <h3 className="mt-1 text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                  </span>
+                  <h3 className="mt-1.5 font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">
                     {vendor.name}
                   </h3>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs">
-                  <span className="font-semibold tabular-nums text-foreground">
-                    From ₹{vendor.minPrice}
+                <div className="mt-6 flex items-center justify-between border-t border-border pt-3 font-mono text-xs">
+                  <span className="rounded-sm bg-acid px-1.5 py-0.5 font-semibold tabular-nums text-acid-foreground">
+                    FROM ₹{vendor.minPrice}
                   </span>
                   <span className="text-muted-foreground">
-                    {vendor.affordableCount} items ≤ ₹100
+                    {vendor.affordableCount} items
                   </span>
                 </div>
               </Link>
@@ -181,23 +202,26 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 5. Cuisines & Today's Mess Split */}
-      <section className="mx-auto mt-16 max-w-6xl px-5 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-          {/* Browse by Cuisine */}
-          <div className="rounded-xl border border-border bg-card p-6">
-            <h2 className="text-lg font-semibold tracking-[-0.015em] text-foreground">
-              Browse by cuisine
+      {/* 5. Section 03 — Cuisines & Today's Mess Spread */}
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+          {/* Cuisines Index */}
+          <div className="rounded-sm border border-foreground/20 bg-card p-6">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+              03 / Directory
+            </span>
+            <h2 className="mt-1 font-display text-xl font-bold uppercase tracking-[-0.015em] text-foreground">
+              Explore by cuisine
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Jump straight to stalls serving what you&apos;re craving.
+              Filter stalls directly by what you feel like eating.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {uniqueCuisines.map((cuisine) => (
                 <Link
                   key={cuisine}
                   href={`/vendors?cuisine=${encodeURIComponent(cuisine)}`}
-                  className="inline-flex min-h-[36px] items-center rounded-lg border border-border bg-background px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-[38px] items-center rounded-sm border border-foreground/20 bg-background px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-foreground transition-colors hover:border-foreground hover:bg-acid hover:text-acid-foreground"
                 >
                   {cuisine}
                 </Link>
@@ -205,26 +229,27 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Today's Mess */}
-          <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-6">
+          {/* Today's Mess Editorial Ink Block */}
+          <div className="flex flex-col justify-between rounded-sm border border-foreground bg-foreground p-6 text-background">
             <div>
-              <div className="flex items-center gap-2 text-xs font-medium text-primary">
-                <Calendar className="h-4 w-4" />
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-acid">
+                <Calendar className="h-3.5 w-3.5" />
                 <span>Hostel Dining</span>
               </div>
-              <h2 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-foreground">
+              <h2 className="mt-2 font-display text-2xl font-bold uppercase tracking-[-0.02em]">
                 Today&apos;s Mess Schedule
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Check Breakfast, Lunch, Evening Snacks, and Dinner before deciding between the mess hall and Java.
+              <p className="mt-2 text-sm leading-relaxed opacity-80">
+                Check Breakfast, Lunch, Snacks, and Dinner before deciding between the hostel mess and Java.
               </p>
             </div>
             <div className="mt-6">
               <Link
                 href="/mess"
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50"
+                className="inline-flex h-10 items-center gap-2 rounded-sm bg-acid px-4 font-mono text-xs font-semibold uppercase tracking-wider text-acid-foreground transition-opacity hover:opacity-90"
               >
-                Open mess menu <ArrowRight className="h-4 w-4" />
+                <span>Open mess menu</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
